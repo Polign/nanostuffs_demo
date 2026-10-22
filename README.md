@@ -105,7 +105,7 @@ the memory.
 | `RECALL_BIN` | the `polign-recall` wheel's binary | a locally built `recall` |
 | `AGENT_URL` | `http://127.0.0.1:8000` | the Next.js route handlers |
 
-Recall 0.20.2 or later is required.
+Recall 0.22.0 or later is required.
 
 Recall searches memory by meaning when the extraction model allows it. With
 `anthropic:*` it uses its built-in `local:all-minilm-l6-v2` model (an 86 MB

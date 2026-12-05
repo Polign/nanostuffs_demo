@@ -1,3 +1,3 @@
 qdrant-client
 fastembed
-polign-recall>=0.22.0
+polign-recall>=0.28.0

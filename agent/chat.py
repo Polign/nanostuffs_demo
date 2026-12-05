@@ -119,18 +119,20 @@ class Assistant:
         self.embedder = TextEmbedding(EMBEDDER)
         self.qdrant = QdrantClient(url=QDRANT_URL, api_key=os.environ.get("QDRANT_API_KEY"))
         self.memory = None
+        # Recall reads the database key as RECALL_BACKEND_KEY (0.28 stops on QDRANT_API_KEY alone).
+        env = {"RECALL_BACKEND_KEY": os.environ["QDRANT_API_KEY"]} if os.environ.get("QDRANT_API_KEY") else None
         if memory and text:
             # Default Recall: text tools, the extraction model names the predicates.
             # The text tools have no subject, so each person gets a collection.
             cmd = [RECALL_BIN, "-backend", "qdrant", "-url", QDRANT_URL, "mcp", "-write",
                    "-extract-model", EXTRACT_MODEL, "-collection", f"{MEMORY}_text_{user}"]
-            self.memory = Client(command=cmd, timeout=300)
+            self.memory = Client(command=cmd, env=env, timeout=300)
         elif memory:
             # Typed tools: the app proposes facts under a fixed registry.
             # Recall keeps its memory in the same Qdrant, in its own collection.
             cmd = [RECALL_BIN, "-backend", "qdrant", "-url", QDRANT_URL, "mcp", "-write", "-typed",
                    "-predicates", os.path.join(ROOT, "data", "predicates.json"), "-collection", MEMORY]
-            self.memory = Client(command=cmd)
+            self.memory = Client(command=cmd, env=env)
 
     def close(self) -> None:
         if self.memory:
